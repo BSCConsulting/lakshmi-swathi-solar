@@ -1,0 +1,31 @@
+import { Header } from "@/components/Header";
+import { Hero } from "@/components/Hero";
+import { Pipeline } from "@/components/Pipeline";
+import { TrustSeal } from "@/components/TrustSeal";
+import { SubsidyMatrix } from "@/components/SubsidyMatrix";
+import { LoanChecklist } from "@/components/LoanChecklist";
+import { CommercialSolar } from "@/components/CommercialSolar";
+import { DiscomCoverage } from "@/components/DiscomCoverage";
+import { PartnerCarousel } from "@/components/PartnerCarousel";
+import { MobileStickyBar } from "@/components/MobileStickyBar";
+import { Footer } from "@/components/Footer";
+
+export default function HomePage() {
+  return (
+    <>
+      <Header />
+      <main className="pb-20 md:pb-0">
+        <Hero />
+        <Pipeline />
+        <TrustSeal />
+        <SubsidyMatrix />
+        <LoanChecklist />
+        <CommercialSolar />
+        <DiscomCoverage />
+        <PartnerCarousel />
+      </main>
+      <Footer />
+      <MobileStickyBar />
+    </>
+  );
+}

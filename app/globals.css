@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sun: #f97316;
+  --navy: #0b1b3a;
+  --solar: #1e40af;
+  --bronze: #c9a227;
+  --cream: #fbf7f0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream text-navy antialiased;
+}
+
+::selection {
+  background: #ffedd5;
+  color: #0b1b3a;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    #f97316 var(--progress, 20%),
+    #e8edf5 var(--progress, 20%)
+  );
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #fff;
+  border: 3px solid #f97316;
+  box-shadow: 0 4px 10px rgba(249, 115, 22, 0.35);
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #fff;
+  border: 3px solid #f97316;
+  cursor: pointer;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.mask-fade {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
