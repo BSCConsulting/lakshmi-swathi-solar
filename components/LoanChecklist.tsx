@@ -14,7 +14,7 @@ export function LoanChecklist() {
     [checked],
   );
 
-  const loanUrl = `https://wa.me/918520804909?text=${encodeURIComponent(
+  const loanUrl = `https://wa.me/${BRAND.whatsapp.replace("+", "")}?text=${encodeURIComponent(
     "Hello Er. Harikrishna, I want to apply for a 0-collateral green solar loan at 6% interest. Please share the document checklist and bank options.",
   )}`;
 

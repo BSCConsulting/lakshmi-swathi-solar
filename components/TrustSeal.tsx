@@ -116,6 +116,7 @@ export function TrustSeal() {
             onClick={() => setOpen(null)}
             role="dialog"
             aria-modal="true"
+            aria-label={open === "aps" ? "APS Channel Partner certificate" : "GST registration details"}
           >
             <motion.div
               initial={{ scale: 0.96, opacity: 0 }}

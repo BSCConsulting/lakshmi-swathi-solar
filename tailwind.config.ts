@@ -27,24 +27,30 @@ const config: Config = {
           500: "#3B82F6",
           600: "#1E40AF",
           700: "#1E3A8A",
+          800: "#1E3A8A",
         },
         sun: {
           DEFAULT: "#F97316",
           50: "#FFF7ED",
           100: "#FFEDD5",
+          200: "#FED7AA",
+          300: "#FDBA74",
           400: "#FB923C",
           500: "#F97316",
           600: "#EA580C",
           700: "#C2410C",
+          800: "#9A3412",
         },
         bronze: {
           DEFAULT: "#B45309",
           50: "#FEF6E7",
           100: "#F5E6C8",
+          200: "#E8D4A8",
           400: "#D4A017",
           500: "#C9A227",
           600: "#B45309",
           700: "#92400E",
+          800: "#78350F",
         },
         cream: {
           DEFAULT: "#FBF7F0",
@@ -69,7 +75,7 @@ const config: Config = {
       },
       keyframes: {
         marquee: {
-          "0%": { transform: "translateX(0)" },
+          "0%": { transform: "translateX(0%)" },
           "100%": { transform: "translateX(-50%)" },
         },
         "pulse-soft": {
@@ -78,7 +84,7 @@ const config: Config = {
         },
       },
       animation: {
-        marquee: "marquee 32s linear infinite",
+        marquee: "marquee 35s linear infinite",
         "pulse-soft": "pulse-soft 2.4s ease-in-out infinite",
       },
     },

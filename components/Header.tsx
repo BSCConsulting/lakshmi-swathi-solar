@@ -139,7 +139,13 @@ export function Header() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-6 flex items-center justify-between">
-              <Image src="/logo.jpg" alt="" width={180} height={60} className="h-10 w-auto" />
+              <Image
+                src="/logo.jpg"
+                alt="Lakshmi Swathi Solar Power Systems"
+                width={180}
+                height={60}
+                className="h-10 w-auto"
+              />
               <button type="button" onClick={() => setOpen(false)} aria-label="Close menu">
                 <X className="h-6 w-6 text-navy" />
               </button>

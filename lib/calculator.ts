@@ -41,9 +41,10 @@ export function centralSubsidy(kw: number): number {
 
 export function calculateSavings({ bill, roofSqft }: CalcInput): CalcResult {
   const billKw = recommendKw(bill);
-  const roofKw = Math.max(1, Math.floor(roofSqft / SQFT_PER_KW) || billKw);
+  // Do not fall back to billKw when floor() is 0 — that ignored undersized roofs.
+  const roofKw = Math.max(1, Math.floor(roofSqft / SQFT_PER_KW));
   const roofOk = roofSqft >= billKw * SQFT_PER_KW || roofSqft === 0;
-  const kw = roofSqft > 0 ? Math.min(billKw, Math.max(1, roofKw)) : billKw;
+  const kw = roofSqft > 0 ? Math.min(billKw, roofKw) : billKw;
 
   const subsidy = centralSubsidy(kw);
   const netCost = Math.max(kw * COST_PER_KW - subsidy, kw * 22_000);

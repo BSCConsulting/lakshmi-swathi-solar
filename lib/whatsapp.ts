@@ -7,7 +7,9 @@ export function quoteWhatsAppUrl(opts: {
   phone?: string;
 }): string {
   const bill = Math.round(opts.bill);
-  const text = `Hello Er. Harikrishna, I am from ${opts.district}. My monthly bill is Rs.${bill}. Please send a quotation for a ${opts.kw}kW solar system.`;
+  const phone = (opts.phone ?? "").replace(/\D/g, "").slice(0, 15);
+  const phonePart = phone ? ` My mobile is ${phone}.` : "";
+  const text = `Hello Er. Harikrishna, I am from ${opts.district}. My monthly bill is Rs.${bill}. Please send a quotation for a ${opts.kw}kW solar system.${phonePart}`;
   return `https://wa.me/${BRAND.whatsapp.replace("+", "")}?text=${encodeURIComponent(text)}`;
 }
 

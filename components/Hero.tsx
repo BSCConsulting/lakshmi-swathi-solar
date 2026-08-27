@@ -35,6 +35,9 @@ export function Hero() {
 
   async function handleQuote() {
     setSending(true);
+    // Open WhatsApp in the same user-gesture turn so popup blockers do not drop the handoff.
+    const waUrl = quoteWhatsAppUrl({ district, bill, kw: result.kw, phone });
+    window.open(waUrl, "_blank", "noopener,noreferrer");
     try {
       await fetch("/api/lead", {
         method: "POST",
@@ -52,11 +55,6 @@ export function Hero() {
       // Lead backup is best-effort; WhatsApp is the conversion path.
     } finally {
       setSending(false);
-      window.open(
-        quoteWhatsAppUrl({ district, bill, kw: result.kw, phone }),
-        "_blank",
-        "noopener,noreferrer",
-      );
     }
   }
 
@@ -195,6 +193,12 @@ export function Hero() {
               className="w-full"
               style={{ ["--progress" as string]: `${((roof - 80) / 2420) * 100}%` }}
             />
+            {!result.roofOk ? (
+              <span className="mt-2 block text-[11px] font-medium text-sun-700">
+                Available roof limits this to {result.kw} kW. About {result.roofNeeded}{" "}
+                sq.ft is needed for the bill-based recommendation.
+              </span>
+            ) : null}
           </label>
 
           <div className="mt-6 grid grid-cols-2 gap-3 rounded-2xl bg-navy p-4 text-white">
