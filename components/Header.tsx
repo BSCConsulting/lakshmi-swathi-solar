@@ -16,6 +16,7 @@ const LINKS = [
   { href: "#coverage", label: "DISCOM Coverage" },
   { href: "#documents", label: "Upload Documents" },
   { href: "#partner", label: "Channel Partner Proof" },
+  { href: "#partners", label: "Hardware & Bank Partners" },
 ];
 
 export function Header() {

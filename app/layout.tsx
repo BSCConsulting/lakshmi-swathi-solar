@@ -41,12 +41,16 @@ export const metadata: Metadata = {
     "Australian Premium Solar",
     "solar subsidy AP",
   ],
+  alternates: {
+    canonical: SITE_ORIGIN,
+  },
   openGraph: {
     title: "Lakshmi Swathi Solar Power Systems",
     description:
       "Turnkey rooftop solar under PM Surya Ghar Muft Bijli Yojana across all 26 districts of Andhra Pradesh. Up to ₹78,000 DBT subsidy.",
     type: "website",
     locale: "en_IN",
+    url: SITE_ORIGIN,
     siteName: BRAND.name,
     images: [
       {

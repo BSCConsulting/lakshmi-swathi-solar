@@ -16,6 +16,29 @@ const ALLOWED_TYPES = new Set([
   "application/pdf",
 ]);
 
+const EXT_TO_MIME: Record<string, string> = {
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  png: "image/png",
+  webp: "image/webp",
+  heic: "image/heic",
+  heif: "image/heif",
+  pdf: "application/pdf",
+};
+
+function resolveMime(filename: string, reportedType: string): string {
+  const ext = filename.split(".").pop()?.toLowerCase() ?? "";
+  const fromExt = EXT_TO_MIME[ext];
+  if (
+    reportedType &&
+    reportedType !== "application/octet-stream" &&
+    ALLOWED_TYPES.has(reportedType)
+  ) {
+    return reportedType;
+  }
+  return fromExt ?? reportedType ?? "application/octet-stream";
+}
+
 type ParsedFile = {
   field: string;
   label: string;
@@ -145,10 +168,11 @@ export async function POST(request: Request) {
         const file = value as File;
         const buffer = Buffer.from(await file.arrayBuffer());
 
-        const mime = file.type || "application/octet-stream";
+        const filename = file.name || `${name}.jpg`;
+        const mime = resolveMime(filename, file.type || "application/octet-stream");
         if (!ALLOWED_TYPES.has(mime)) {
           throw new Error(
-            `Unsupported file type for ${name}. Use JPG, PNG, WEBP, or PDF.`,
+            `Unsupported file type for ${name}. Use JPG, PNG, WEBP, HEIC, or PDF.`,
           );
         }
 
@@ -156,7 +180,7 @@ export async function POST(request: Request) {
           field: name,
           label: docMap[name] ?? name,
           buffer,
-          filename: file.name || `${name}.jpg`,
+          filename,
           mime,
         });
         continue;
