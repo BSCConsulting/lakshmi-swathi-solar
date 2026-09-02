@@ -3,7 +3,8 @@ import { Hero } from "@/components/Hero";
 import { Pipeline } from "@/components/Pipeline";
 import { TrustSeal } from "@/components/TrustSeal";
 import { SubsidyMatrix } from "@/components/SubsidyMatrix";
-import { LoanChecklist } from "@/components/LoanChecklist";
+import { FinancialAndGenerationMetrics } from "@/components/FinancialAndGenerationMetrics";
+import { DocumentUpload } from "@/components/DocumentUpload";
 import { CommercialSolar } from "@/components/CommercialSolar";
 import { DiscomCoverage } from "@/components/DiscomCoverage";
 import { PartnerCarousel } from "@/components/PartnerCarousel";
@@ -19,7 +20,8 @@ export default function HomePage() {
         <Pipeline />
         <TrustSeal />
         <SubsidyMatrix />
-        <LoanChecklist />
+        <FinancialAndGenerationMetrics />
+        <DocumentUpload />
         <CommercialSolar />
         <DiscomCoverage />
         <PartnerCarousel />

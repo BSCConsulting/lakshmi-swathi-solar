@@ -76,15 +76,6 @@ export const BANK_PARTNERS = [
   "Canara Bank",
 ] as const;
 
-export const LOAN_DOCS = [
-  { id: "passbook", label: "Bank Account Passbook (Aadhaar-linked for DBT)" },
-  { id: "photos", label: "Passport Size Photographs" },
-  { id: "bill", label: "Latest Electricity Bill (Current Bill)" },
-  { id: "contact", label: "Phone Number & Active Email ID" },
-  { id: "aadhaar", label: "Aadhaar Card" },
-  { id: "pan", label: "PAN Card & Rooftop Photo" },
-] as const;
-
 export const SUBSIDY_SLABS = [
   {
     kw: "1 kW",

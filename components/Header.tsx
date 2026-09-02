@@ -12,7 +12,7 @@ const LINKS = [
   { href: "#subsidy", label: "PM Surya Ghar (Subsidy)" },
   { href: "#ci-solar", label: "C&I Solar" },
   { href: "#coverage", label: "DISCOM Coverage" },
-  { href: "#loans", label: "Loan Checklist" },
+  { href: "#documents", label: "Upload Documents" },
   { href: "#partner", label: "Channel Partner Proof" },
 ];
 

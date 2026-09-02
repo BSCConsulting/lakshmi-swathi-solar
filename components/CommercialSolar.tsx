@@ -33,7 +33,7 @@ const SEGMENTS = [
 
 export function CommercialSolar() {
   const url = `${genericWhatsAppUrl().split("?text=")[0]}?text=${encodeURIComponent(
-    "Hello Er. Harikrishna, I want a dedicated C&I Energy Audit and ROI Feasibility Report for my commercial / industrial / agri load.",
+    "Hello Mr Harikrishna, I want a dedicated C&I Energy Audit and ROI Feasibility Report for my commercial / industrial / agri load.",
   )}`;
 
   return (
