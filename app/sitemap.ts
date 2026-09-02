@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
+import { SITE_ORIGIN } from "@/lib/constants";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: "https://lakshmiswathisolar.com",
+      url: SITE_ORIGIN,
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 1,

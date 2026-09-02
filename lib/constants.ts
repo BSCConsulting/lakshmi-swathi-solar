@@ -22,6 +22,9 @@ export const BRAND = {
     "ముందుగా సోలార్ సిస్టమ్ పూర్తి ధర చెల్లించాలి. నెట్-మీటర్ అమర్చిన తర్వాత 1–3 నెలల్లో సబ్సిడీ మొత్తం నేరుగా మీ బ్యాంక్ ఖాతాలో జమ చేయబడుతుంది.",
 } as const;
 
+/** Canonical public site URL (www). */
+export const SITE_ORIGIN = "https://www.lakshmiswathisolar.in";
+
 export const HUBS = [
   {
     id: "palakol",

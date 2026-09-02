@@ -1,4 +1,4 @@
-import { BRAND, HUBS } from "@/lib/constants";
+import { BRAND, HUBS, SITE_ORIGIN } from "@/lib/constants";
 
 export function JsonLd() {
   const data = {
@@ -6,16 +6,16 @@ export function JsonLd() {
     "@graph": [
       {
         "@type": ["LocalBusiness", "ElectricalContractor"],
-        "@id": "https://lakshmiswathisolar.com/#business",
+        "@id": `${SITE_ORIGIN}/#business`,
         name: BRAND.name,
         legalName: BRAND.legalEntity,
         description:
           "Authorized solar engineering firm and Australian Premium Solar Channel Partner offering turnkey rooftop solar under PM Surya Ghar Muft Bijli Yojana across Andhra Pradesh.",
-        url: "https://lakshmiswathisolar.com",
+        url: SITE_ORIGIN,
         telephone: BRAND.phone,
         email: BRAND.email,
         vatID: BRAND.gstin,
-        image: "https://lakshmiswathisolar.com/logo.jpg",
+        image: `${SITE_ORIGIN}/logo.jpg`,
         priceRange: "₹₹",
         areaServed: {
           "@type": "State",
@@ -103,7 +103,7 @@ export function JsonLd() {
       {
         "@type": "EnergyService",
         name: "PM Surya Ghar Rooftop Solar Installation",
-        provider: { "@id": "https://lakshmiswathisolar.com/#business" },
+        provider: { "@id": `${SITE_ORIGIN}/#business` },
         areaServed: {
           "@type": "AdministrativeArea",
           name: "Andhra Pradesh",

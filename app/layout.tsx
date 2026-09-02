@@ -2,7 +2,7 @@ import { Plus_Jakarta_Sans, Outfit, Noto_Sans_Telugu } from "next/font/google";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { JsonLd } from "@/components/JsonLd";
-import { BRAND } from "@/lib/constants";
+import { BRAND, SITE_ORIGIN } from "@/lib/constants";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -24,7 +24,7 @@ const telugu = Noto_Sans_Telugu({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://lakshmiswathisolar.com"),
+  metadataBase: new URL(SITE_ORIGIN),
   title: {
     default: "Lakshmi Swathi Solar Power Systems | PM Surya Ghar Subsidy AP",
     template: "%s | Lakshmi Swathi Solar",

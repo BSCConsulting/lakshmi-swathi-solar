@@ -1,1 +1,11 @@
-{ "framework": "nextjs" }
+{
+  "framework": "nextjs",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "lakshmiswathisolar.in" }],
+      "destination": "https://www.lakshmiswathisolar.in/:path*",
+      "permanent": true
+    }
+  ]
+}

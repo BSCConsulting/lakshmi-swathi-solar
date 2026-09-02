@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { BRAND } from "@/lib/constants";
+import { BRAND, SITE_ORIGIN } from "@/lib/constants";
 import {
   INSTALLATION_DOCS,
   MAX_TOTAL_UPLOAD_BYTES,
@@ -35,7 +35,7 @@ function getSiteOrigin(request: Request): string {
       /* ignore */
     }
   }
-  return process.env.SITE_URL ?? "https://lakshmiswathisolar.com";
+  return process.env.SITE_URL ?? SITE_ORIGIN;
 }
 
 function validateApplicant(fields: Record<string, string>, files: ParsedFile[]) {
