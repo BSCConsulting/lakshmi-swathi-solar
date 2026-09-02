@@ -23,7 +23,8 @@ import {
   type FaqCategory,
   type FaqItem,
 } from "@/lib/faq";
-import { telHref, whatsAppUrl } from "@/lib/whatsapp";
+import { initiatePhoneCall } from "@/lib/phone";
+import { whatsAppUrl } from "@/lib/whatsapp";
 
 function openWhatsApp(message: string) {
   window.open(whatsAppUrl(message), "_blank", "noopener,noreferrer");
@@ -40,7 +41,7 @@ function runAction(action: FaqAction, onClose: () => void) {
     return;
   }
   if (action.type === "call") {
-    window.location.href = telHref();
+    void initiatePhoneCall();
   }
 }
 

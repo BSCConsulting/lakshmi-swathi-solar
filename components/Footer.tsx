@@ -1,6 +1,7 @@
 import { Mail, MapPin, Phone, MessageCircle } from "lucide-react";
 import { BRAND, HARDWARE_PARTNERS } from "@/lib/constants";
-import { genericWhatsAppUrl, telHref } from "@/lib/whatsapp";
+import { CallLink } from "@/components/CallLink";
+import { genericWhatsAppUrl } from "@/lib/whatsapp";
 
 export function Footer() {
   return (
@@ -19,7 +20,7 @@ export function Footer() {
           <ul className="mt-3 space-y-2 text-sm text-white/80">
             <li className="flex items-center gap-2">
               <Phone className="h-4 w-4 text-sun-400" />
-              <a href={telHref()}>{BRAND.phoneDisplay}</a>
+              <CallLink>{BRAND.phoneDisplay}</CallLink>
               <span className="text-white/40">· calls</span>
             </li>
             <li className="flex items-center gap-2">

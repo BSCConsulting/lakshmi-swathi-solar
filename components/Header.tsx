@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Menu, Phone, MessageCircle, X, Languages } from "lucide-react";
 import { BRAND } from "@/lib/constants";
-import { genericWhatsAppUrl, telHref } from "@/lib/whatsapp";
+import { CallLink } from "@/components/CallLink";
+import { genericWhatsAppUrl } from "@/lib/whatsapp";
 
 const LINKS = [
   { href: "#calculator", label: "Instant Savings Calculator" },
@@ -101,14 +102,11 @@ export function Header() {
               )}
             </div>
 
-            <a
-              href={telHref()}
-              className="inline-flex items-center gap-1.5 rounded-full bg-sun-500 px-3 py-2 text-xs font-bold text-white shadow-glow transition hover:bg-sun-600"
-            >
+            <CallLink className="inline-flex items-center gap-1.5 rounded-full bg-sun-500 px-3 py-2 text-xs font-bold text-white shadow-glow transition hover:bg-sun-600">
               <Phone className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Call Chief Engineer</span>
               <span className="sm:hidden">Call</span>
-            </a>
+            </CallLink>
             <a
               href={genericWhatsAppUrl()}
               target="_blank"
@@ -192,12 +190,9 @@ export function Header() {
             </p>
             <p className="mt-3 text-xs text-navy/55">{BRAND.contactNote}</p>
             <div className="mt-4 grid gap-2">
-              <a
-                href={telHref()}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-sun-500 py-3 text-sm font-bold text-white"
-              >
+              <CallLink className="inline-flex items-center justify-center gap-2 rounded-xl bg-sun-500 py-3 text-sm font-bold text-white">
                 <Phone className="h-4 w-4" /> Call Chief Engineer
-              </a>
+              </CallLink>
               <a
                 href={genericWhatsAppUrl()}
                 target="_blank"

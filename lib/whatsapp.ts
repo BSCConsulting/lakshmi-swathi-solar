@@ -1,4 +1,5 @@
 import { BRAND } from "./constants";
+import { phoneTelUri } from "./phone";
 
 export function quoteWhatsAppUrl(opts: {
   district: string;
@@ -24,5 +25,5 @@ export function genericWhatsAppUrl(): string {
 }
 
 export function telHref(): string {
-  return `tel:${BRAND.phone}`;
+  return phoneTelUri();
 }
