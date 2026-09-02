@@ -13,10 +13,14 @@ export function quoteWhatsAppUrl(opts: {
   return `https://wa.me/${BRAND.whatsapp.replace("+", "")}?text=${encodeURIComponent(text)}`;
 }
 
+export function whatsAppUrl(
+  message = "Hello Mr Harikrishna, I want a Solar Quote",
+): string {
+  return `https://wa.me/${BRAND.whatsapp.replace("+", "")}?text=${encodeURIComponent(message)}`;
+}
+
 export function genericWhatsAppUrl(): string {
-  return `https://wa.me/${BRAND.whatsapp.replace("+", "")}?text=${encodeURIComponent(
-    "Hello Mr Harikrishna, I want a Solar Quote",
-  )}`;
+  return whatsAppUrl();
 }
 
 export function telHref(): string {

@@ -14,9 +14,12 @@ export const BRAND = {
   whatsapp: "+918520804909",
   whatsappDisplay: "+91 85208 04909",
   email: "harikrishna.k899@gmail.com",
-  teluguTooltip: "గవర్నమెంట్ సబ్సిడీతో ఉచిత విద్యుత్",
+  teluguTooltip:
+    "PM Surya Ghar: ₹78,000 వరకు సబ్సిడీ — మీ బ్యాంక్ ఖాతాలో నేరుగా (DBT)",
+  contactNote:
+    "Call for urgent site visits · WhatsApp for quotes & document sharing",
   teluguSubsidy:
-    "ముందుగా సోలార్ సిస్టమ్ పూర్తి ధర చెల్లించాలి. అమర్చిన 1 లేదా 2 నెలల్లో సబ్సిడీ మొత్తం నేరుగా మీ బ్యాంక్ ఖాతాలో జమ చేయబడుతుంది.",
+    "ముందుగా సోలార్ సిస్టమ్ పూర్తి ధర చెల్లించాలి. నెట్-మీటర్ అమర్చిన తర్వాత 1–3 నెలల్లో సబ్సిడీ మొత్తం నేరుగా మీ బ్యాంక్ ఖాతాలో జమ చేయబడుతుంది.",
 } as const;
 
 export const HUBS = [

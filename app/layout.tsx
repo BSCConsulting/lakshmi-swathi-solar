@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s | Lakshmi Swathi Solar",
   },
   description:
-    "Zero electricity bills across Andhra Pradesh. Empanelled vendor for APEPDCL, APCPDCL and APSPDCL. APS Channel Partner. Up to ₹78,000 PM Surya Ghar DBT subsidy. Engineered by Er. K. Harikrishna, M.Tech.",
+    "Empanelled PM Surya Ghar vendor across Andhra Pradesh. APEPDCL, APCPDCL, APSPDCL. APS Channel Partner. Up to ₹78,000 DBT subsidy. Engineered by Er. K. Harikrishna, M.Tech.",
   keywords: [
     "PM Surya Ghar",
     "rooftop solar Andhra Pradesh",
@@ -44,16 +44,25 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Lakshmi Swathi Solar Power Systems",
     description:
-      "Turnkey rooftop solar under PM Surya Ghar Muft Bijli Yojana across all 26 districts of Andhra Pradesh.",
+      "Turnkey rooftop solar under PM Surya Ghar Muft Bijli Yojana across all 26 districts of Andhra Pradesh. Up to ₹78,000 DBT subsidy.",
     type: "website",
     locale: "en_IN",
     siteName: BRAND.name,
+    images: [
+      {
+        url: "/logo.jpg",
+        width: 1200,
+        height: 630,
+        alt: BRAND.name,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: BRAND.name,
     description:
-      "Zero electricity bills. 100% government subsidy support across Andhra Pradesh.",
+      "Near-zero electricity bills with up to ₹78,000 PM Surya Ghar DBT subsidy across Andhra Pradesh.",
+    images: ["/logo.jpg"],
   },
   robots: { index: true, follow: true },
 };
@@ -75,6 +84,12 @@ export default function RootLayout({
       className={`${jakarta.variable} ${outfit.variable} ${telugu.variable}`}
     >
       <body className="font-sans">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-sun-500 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
+        >
+          Skip to main content
+        </a>
         <JsonLd />
         {children}
       </body>

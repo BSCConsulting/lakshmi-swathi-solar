@@ -84,9 +84,9 @@ export function Hero() {
           </div>
 
           <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.12] text-balance sm:text-5xl lg:text-[3.4rem]">
-            Zero Electricity Bills.{" "}
+            Near-Zero Electricity Bills.{" "}
             <span className="bg-gradient-to-r from-sun-400 to-bronze-400 bg-clip-text text-transparent">
-              100% Government Subsidy Support
+              Up to ₹78,000 PM Surya Ghar Subsidy
             </span>{" "}
             Across Andhra Pradesh.
           </h1>
@@ -117,7 +117,9 @@ export function Hero() {
           <div className="mb-5 flex items-start justify-between gap-3">
             <div>
               <p className="font-display text-lg font-semibold">Instant Savings Calculator</p>
-              <p className="text-sm text-navy/60">Three fields. Live sizing. No waiting.</p>
+              <p className="text-sm text-navy/60">
+                Bill, district &amp; roof — live sizing in seconds.
+              </p>
             </div>
             <span className="rounded-full bg-sun-50 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-sun-700">
               Live

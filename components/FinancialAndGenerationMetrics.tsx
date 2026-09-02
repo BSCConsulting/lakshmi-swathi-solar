@@ -35,7 +35,7 @@ function computeMetrics(systemSize: number): Metrics {
   return {
     dailyUnits: `${(systemSize * 3.3).toFixed(0)} – ${(systemSize * 4).toFixed(0)}`,
     monthlyUnits: `${systemSize * 100} – ${systemSize * 120}`,
-    yearlyUnits: `${(systemSize * 1200).toLocaleString("en-IN")} – ${(systemSize * 1400).toLocaleString("en-IN")}`,
+    yearlyUnits: `${(systemSize * 1200).toLocaleString("en-IN")} – ${(systemSize * 1440).toLocaleString("en-IN")}`,
     y1Min: (systemSize * 11500).toLocaleString("en-IN"),
     y1Max: (systemSize * 15000).toLocaleString("en-IN"),
     y5Min: (systemSize * 0.67).toFixed(1),
@@ -153,6 +153,7 @@ export function FinancialAndGenerationMetrics() {
                 key={kw}
                 type="button"
                 onClick={() => setSystemSize(kw)}
+                aria-pressed={systemSize === kw}
                 className={`relative rounded-xl px-4 py-2.5 text-sm font-bold transition-colors duration-200 ${
                   systemSize === kw
                     ? "text-white"

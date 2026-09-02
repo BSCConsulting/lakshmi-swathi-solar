@@ -49,7 +49,7 @@ export function PartnerCarousel() {
   const loop = [...combinedPartners, ...combinedPartners];
 
   return (
-    <section className="overflow-hidden border-y border-navy/10 bg-cream py-12">
+    <section id="partners" className="scroll-mt-24 overflow-hidden border-y border-navy/10 bg-cream py-12">
       <div className="mx-auto mb-6 max-w-7xl px-4 text-center lg:px-6">
         <p className="text-xs font-bold uppercase tracking-[0.22em] text-navy/45">
           Tier-1 Equipment & Banking Partners

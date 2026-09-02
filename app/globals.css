@@ -66,6 +66,22 @@ input[type="range"]::-moz-range-thumb {
   animation-play-state: paused;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track,
+  .animate-marquee {
+    animation: none !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
+}
+
 .mask-fade {
   mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
 }

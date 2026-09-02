@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Menu, Phone, MessageCircle, X, Languages } from "lucide-react";
 import { BRAND } from "@/lib/constants";
@@ -10,6 +10,7 @@ const LINKS = [
   { href: "#calculator", label: "Instant Savings Calculator" },
   { href: "#pipeline", label: "10-Step Subsidy Tracker" },
   { href: "#subsidy", label: "PM Surya Ghar (Subsidy)" },
+  { href: "#metrics", label: "Generation & Returns" },
   { href: "#ci-solar", label: "C&I Solar" },
   { href: "#coverage", label: "DISCOM Coverage" },
   { href: "#documents", label: "Upload Documents" },
@@ -20,6 +21,8 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [telugu, setTelugu] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -33,6 +36,18 @@ export function Header() {
     return () => {
       document.body.style.overflow = "";
     };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
   const tone = scrolled
@@ -105,12 +120,14 @@ export function Header() {
             </a>
 
             <button
+              ref={menuButtonRef}
               type="button"
               className={`inline-flex rounded-lg p-2 lg:hidden ${
                 scrolled ? "text-navy" : "text-white"
               }`}
               onClick={() => setOpen(true)}
               aria-label="Open menu"
+              aria-expanded={open}
             >
               <Menu className="h-6 w-6" />
             </button>
@@ -133,8 +150,16 @@ export function Header() {
       </div>
 
       {open && (
-        <div className="fixed inset-0 z-[60] bg-navy/70 lg:hidden" onClick={() => setOpen(false)}>
+        <div
+          className="fixed inset-0 z-[60] bg-navy/70 lg:hidden"
+          onClick={() => setOpen(false)}
+          role="presentation"
+        >
           <div
+            ref={drawerRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site navigation"
             className="absolute right-0 top-0 h-full w-[min(100%,22rem)] overflow-y-auto bg-white p-5 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
@@ -165,6 +190,7 @@ export function Header() {
             <p className="mt-5 rounded-xl bg-bronze-50 p-3 font-telugu text-sm font-semibold text-bronze-800">
               {BRAND.teluguTooltip}
             </p>
+            <p className="mt-3 text-xs text-navy/55">{BRAND.contactNote}</p>
             <div className="mt-4 grid gap-2">
               <a
                 href={telHref()}

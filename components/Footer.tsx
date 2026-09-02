@@ -20,12 +20,14 @@ export function Footer() {
             <li className="flex items-center gap-2">
               <Phone className="h-4 w-4 text-sun-400" />
               <a href={telHref()}>{BRAND.phoneDisplay}</a>
+              <span className="text-white/40">· calls</span>
             </li>
             <li className="flex items-center gap-2">
               <MessageCircle className="h-4 w-4 text-emerald-400" />
               <a href={genericWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
                 {BRAND.whatsappDisplay}
               </a>
+              <span className="text-white/40">· quotes</span>
             </li>
             <li className="flex items-center gap-2">
               <Mail className="h-4 w-4 text-sun-400" />

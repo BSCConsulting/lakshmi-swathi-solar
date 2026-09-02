@@ -37,18 +37,17 @@ function FileField({
 
   return (
     <div>
-      <label htmlFor={`doc-${docKey}`} className="text-xs font-semibold text-navy/75">
+      <span id={`doc-label-${docKey}`} className="text-xs font-semibold text-navy/75">
         {label}{" "}
         {optional ? (
           <span className="font-normal text-navy/45">(optional)</span>
         ) : (
           <span className="text-sun-600">*</span>
         )}
-      </label>
-      <button
-        type="button"
-        onClick={() => inputRef.current?.click()}
-        className={`mt-1.5 flex w-full flex-col items-center justify-center gap-1.5 rounded-2xl border px-4 py-5 text-center transition ${
+      </span>
+      <label
+        htmlFor={`doc-${docKey}`}
+        className={`mt-1.5 flex w-full cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border px-4 py-5 text-center transition ${
           selectedFile
             ? "border-emerald-200 bg-emerald-50"
             : "border-navy/10 bg-white hover:border-sun-300 hover:bg-sun-50/40"
@@ -70,7 +69,7 @@ function FileField({
             hint
           )}
         </span>
-      </button>
+      </label>
       <input
         ref={inputRef}
         id={`doc-${docKey}`}
@@ -78,6 +77,7 @@ function FileField({
         type="file"
         accept={accept}
         required={!optional}
+        aria-labelledby={`doc-label-${docKey}`}
         className="sr-only"
         onChange={(event) => {
           const file = event.target.files?.[0] ?? null;

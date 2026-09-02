@@ -20,8 +20,15 @@ export const INSTALLATION_DOCS = [
 export type InstallationDocKey = (typeof INSTALLATION_DOCS)[number]["key"];
 
 export const DOC_ACCEPT_IMAGE_PDF =
-  "image/jpeg,image/png,image/webp,application/pdf";
-export const DOC_ACCEPT_IMAGE = "image/jpeg,image/png,image/webp";
+  "image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf";
+export const DOC_ACCEPT_IMAGE =
+  "image/jpeg,image/png,image/webp,image/heic,image/heif";
+
+export function requiredDocLabels(): string[] {
+  return INSTALLATION_DOCS.filter(
+    (doc) => !("optional" in doc && doc.optional),
+  ).map((doc) => doc.label);
+}
 
 /** Combined size limit for all uploaded documents (FormSubmit / email delivery). */
 export const MAX_TOTAL_UPLOAD_BYTES = 8 * 1024 * 1024;

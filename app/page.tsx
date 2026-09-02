@@ -10,12 +10,13 @@ import { DiscomCoverage } from "@/components/DiscomCoverage";
 import { PartnerCarousel } from "@/components/PartnerCarousel";
 import { MobileStickyBar } from "@/components/MobileStickyBar";
 import { Footer } from "@/components/Footer";
+import { FaqChatbot } from "@/components/FaqChatbot";
 
 export default function HomePage() {
   return (
     <>
       <Header />
-      <main className="pb-20 md:pb-0">
+      <main id="main-content" className="pb-20 md:pb-0">
         <Hero />
         <Pipeline />
         <TrustSeal />
@@ -28,6 +29,7 @@ export default function HomePage() {
       </main>
       <Footer />
       <MobileStickyBar />
+      <FaqChatbot />
     </>
   );
 }
