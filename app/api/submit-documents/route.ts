@@ -1,10 +1,12 @@
 import { NextResponse } from "next/server";
 import { BRAND } from "@/lib/constants";
-import { INSTALLATION_DOCS } from "@/lib/documents";
+import {
+  INSTALLATION_DOCS,
+  MAX_TOTAL_UPLOAD_BYTES,
+  formatUploadSize,
+} from "@/lib/documents";
 
 export const runtime = "nodejs";
-
-const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const ALLOWED_TYPES = new Set([
   "image/jpeg",
   "image/png",
@@ -143,10 +145,6 @@ export async function POST(request: Request) {
         const file = value as File;
         const buffer = Buffer.from(await file.arrayBuffer());
 
-        if (buffer.length > MAX_FILE_BYTES) {
-          throw new Error(`File too large: ${name} (max 5 MB each)`);
-        }
-
         const mime = file.type || "application/octet-stream";
         if (!ALLOWED_TYPES.has(mime)) {
           throw new Error(
@@ -167,6 +165,13 @@ export async function POST(request: Request) {
       fields[name] = String(value ?? "").trim();
     }
 
+    const totalBytes = files.reduce((sum, file) => sum + file.buffer.length, 0);
+    if (totalBytes > MAX_TOTAL_UPLOAD_BYTES) {
+      throw new Error(
+        `Total upload size is ${formatUploadSize(totalBytes)} — maximum is ${formatUploadSize(MAX_TOTAL_UPLOAD_BYTES)} across all files. Please compress or resize your documents.`,
+      );
+    }
+
     const applicant = validateApplicant(fields, files);
     const siteOrigin = getSiteOrigin(request);
     await sendViaFormSubmit(toEmail, applicant, files, siteOrigin);
@@ -179,7 +184,9 @@ export async function POST(request: Request) {
       message.includes("upload") ||
       message.includes("valid") ||
       message.includes("Unsupported") ||
-      message.includes("too large");
+      message.includes("too large") ||
+      message.includes("Total upload") ||
+      message.includes("maximum is");
 
     return NextResponse.json(
       { ok: false, error: message },

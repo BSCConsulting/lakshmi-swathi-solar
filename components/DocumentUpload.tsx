@@ -7,6 +7,11 @@ import {
   DOC_ACCEPT_IMAGE,
   DOC_ACCEPT_IMAGE_PDF,
   INSTALLATION_DOCS,
+  MAX_TOTAL_UPLOAD_BYTES,
+  MAX_TOTAL_UPLOAD_MB,
+  formatUploadSize,
+  remainingUploadBytes,
+  totalUploadBytes,
 } from "@/lib/documents";
 
 type Status = { type: "idle" | "success" | "error"; message?: string };
@@ -17,6 +22,7 @@ function FileField({
   hint,
   optional,
   accept,
+  selectedFile,
   onFile,
 }: {
   docKey: string;
@@ -24,10 +30,10 @@ function FileField({
   hint: string;
   optional?: boolean;
   accept: string;
-  onFile: (key: string, file: File | null) => void;
+  selectedFile: File | null;
+  onFile: (key: string, file: File | null) => boolean;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
-  const [fileName, setFileName] = useState<string | null>(null);
 
   return (
     <div>
@@ -43,17 +49,26 @@ function FileField({
         type="button"
         onClick={() => inputRef.current?.click()}
         className={`mt-1.5 flex w-full flex-col items-center justify-center gap-1.5 rounded-2xl border px-4 py-5 text-center transition ${
-          fileName
+          selectedFile
             ? "border-emerald-200 bg-emerald-50"
             : "border-navy/10 bg-white hover:border-sun-300 hover:bg-sun-50/40"
         }`}
       >
         <Upload
-          className={`h-5 w-5 ${fileName ? "text-emerald-600" : "text-navy/35"}`}
+          className={`h-5 w-5 ${selectedFile ? "text-emerald-600" : "text-navy/35"}`}
           aria-hidden
         />
         <span className="text-xs text-navy/55">
-          {fileName ?? hint}
+          {selectedFile ? (
+            <>
+              <span className="block font-medium text-navy/75">{selectedFile.name}</span>
+              <span className="mt-0.5 block text-[10px] text-emerald-700">
+                {formatUploadSize(selectedFile.size)}
+              </span>
+            </>
+          ) : (
+            hint
+          )}
         </span>
       </button>
       <input
@@ -66,8 +81,10 @@ function FileField({
         className="sr-only"
         onChange={(event) => {
           const file = event.target.files?.[0] ?? null;
-          setFileName(file?.name ?? null);
-          onFile(docKey, file);
+          const accepted = onFile(docKey, file);
+          if (!accepted && inputRef.current) {
+            inputRef.current.value = "";
+          }
         }}
       />
     </div>
@@ -80,9 +97,31 @@ export function DocumentUpload() {
   const [submitting, setSubmitting] = useState(false);
   const [files, setFiles] = useState<Record<string, File | null>>({});
 
-  function handleFile(key: string, file: File | null) {
+  const totalBytes = totalUploadBytes(files);
+  const budgetUsedPct = Math.min(
+    100,
+    (totalBytes / MAX_TOTAL_UPLOAD_BYTES) * 100,
+  );
+  const remainingBytes = MAX_TOTAL_UPLOAD_BYTES - totalBytes;
+
+  function handleFile(key: string, file: File | null): boolean {
+    if (file) {
+      const room = remainingUploadBytes(files, key);
+      if (file.size > room) {
+        setStatus({
+          type: "error",
+          message:
+            room <= 0
+              ? `Total upload limit (${MAX_TOTAL_UPLOAD_MB} MB) reached. Remove a file or choose a smaller one.`
+              : `"${file.name}" (${formatUploadSize(file.size)}) exceeds the remaining ${formatUploadSize(room)} of your ${MAX_TOTAL_UPLOAD_MB} MB total.`,
+        });
+        return false;
+      }
+    }
+
     setFiles((prev) => ({ ...prev, [key]: file }));
     if (status.type === "error") setStatus({ type: "idle" });
+    return true;
   }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -95,6 +134,14 @@ export function DocumentUpload() {
         setStatus({ type: "error", message: `Please upload: ${doc.label}` });
         return;
       }
+    }
+
+    if (totalBytes > MAX_TOTAL_UPLOAD_BYTES) {
+      setStatus({
+        type: "error",
+        message: `Total upload size is ${formatUploadSize(totalBytes)}. Maximum is ${MAX_TOTAL_UPLOAD_MB} MB across all files — please compress or remove a file.`,
+      });
+      return;
     }
 
     const formData = new FormData(event.currentTarget);
@@ -157,7 +204,11 @@ export function DocumentUpload() {
               Required documents
             </h3>
             <p className="mt-2 text-xs text-navy/55">
-              Clear photos or PDF scans. Max 5 MB per file.
+              Clear photos or PDF scans.{" "}
+              <strong className="text-navy/70">
+                Max {MAX_TOTAL_UPLOAD_MB} MB total
+              </strong>{" "}
+              across all files — compress images if needed.
             </p>
             <ol className="mt-5 space-y-3 text-sm text-navy/75">
               {INSTALLATION_DOCS.map((doc, index) => (
@@ -201,6 +252,45 @@ export function DocumentUpload() {
             onSubmit={handleSubmit}
             className="space-y-5 rounded-3xl border border-navy/10 bg-cream p-6 shadow-card sm:p-8 lg:col-span-3"
           >
+            <div
+              className="rounded-2xl border border-navy/10 bg-white px-4 py-3"
+              aria-live="polite"
+            >
+              <div className="flex items-center justify-between gap-3 text-xs">
+                <span className="font-semibold text-navy/75">Upload budget</span>
+                <span
+                  className={
+                    remainingBytes <= 512 * 1024
+                      ? "font-bold text-sun-700"
+                      : "font-medium text-navy/55"
+                  }
+                >
+                  {formatUploadSize(totalBytes)} / {MAX_TOTAL_UPLOAD_MB} MB used
+                  {remainingBytes > 0
+                    ? ` · ${formatUploadSize(remainingBytes)} left`
+                    : " · limit reached"}
+                </span>
+              </div>
+              <div className="mt-2 h-2 overflow-hidden rounded-full bg-navy/5">
+                <div
+                  className={`h-full rounded-full transition-all duration-300 ${
+                    budgetUsedPct >= 100
+                      ? "bg-red-500"
+                      : budgetUsedPct >= 85
+                        ? "bg-sun-500"
+                        : "bg-emerald-500"
+                  }`}
+                  style={{ width: `${budgetUsedPct}%` }}
+                />
+              </div>
+              <p className="mt-2 text-[10px] text-navy/45">
+                Each new file must fit within the remaining space. With 6 required
+                documents, aim for about{" "}
+                {formatUploadSize(Math.floor(MAX_TOTAL_UPLOAD_BYTES / 6))} per file
+                on average.
+              </p>
+            </div>
+
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <label
@@ -261,7 +351,12 @@ export function DocumentUpload() {
                   label={doc.label}
                   hint={doc.hint}
                   optional={"optional" in doc ? doc.optional : false}
-                  accept={doc.key === "photo" || doc.key === "terrace" ? DOC_ACCEPT_IMAGE : DOC_ACCEPT_IMAGE_PDF}
+                  accept={
+                    doc.key === "photo" || doc.key === "terrace"
+                      ? DOC_ACCEPT_IMAGE
+                      : DOC_ACCEPT_IMAGE_PDF
+                  }
+                  selectedFile={files[doc.key] ?? null}
                   onFile={handleFile}
                 />
               ))}
@@ -288,7 +383,7 @@ export function DocumentUpload() {
 
             <button
               type="submit"
-              disabled={submitting}
+              disabled={submitting || totalBytes > MAX_TOTAL_UPLOAD_BYTES}
               className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-sun-500 px-5 py-3.5 text-sm font-bold text-white transition hover:bg-sun-600 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Send className="h-4 w-4" aria-hidden />
